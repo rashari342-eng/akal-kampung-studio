@@ -2,9 +2,9 @@
 (() => {
   const skrip = document.currentScript;
   const AKAR = skrip?.src ? new URL(skrip.src).href.replace(/\/k\/live\.js(\?.*)?$/i, "") : "";
-  const DIR = "v2-27122601";
+  const DIR = "v3-kampung-3d";
   const P = window.__akalPemuat || (window.__akalPemuat = {});
-  Object.assign(P, { dir: DIR, host: AKAR, build: "akal-studio-1.3.0-sinema", status: "memuat", galat: "", coba: 0, ms: 0, pustaka: false });
+  Object.assign(P, { dir: DIR, host: AKAR, build: "akal-studio-2.0.0-kampung3d", status: "memuat", galat: "", coba: 0, ms: 0, pustaka: false, gl: false });
   // Pola Grog Canvas: kunci kosong di HTML; Gemini mengisi window.__KEY lewat proxy sesi Google.
   if (P.kunci) {
     window.__KEY = P.kunci;
@@ -87,7 +87,7 @@
   </div>
   <section id="layar-isi">
     <h1>Akal <span>Kampung</span> Studio</h1>
-    <p class="sub">Bikin reel cerita kampung: naskah, suara AI, klip animasi bergerak (Omni), hasil MP4 vertikal ~9:16.</p>
+    <p class="sub">Cerita Kampung 3D: naskah → suara → tokoh WebGL → film vertikal ~9:16 (tanpa gambar/klip AI per adegan).</p>
     <h2>Sumber cerita</h2>
     <div class="pilihan" id="mode">
       <button type="button" class="pilih" data-v="bank">Bank cerita<small>12 template + ganti nama</small></button>
@@ -116,7 +116,7 @@
       <button type="button" class="pilih" data-v="pria">Narator pria<small>Charon</small></button>
       <button type="button" data-v="wanita">Narator wanita<small>Kore</small></button>
     </div>
-    <p class="kecil">Untuk kanal @akalkampungstudio. Satu film = banyak panggilan (teks + suara + klip Omni per adegan). Bisa 5–15 menit — jangan tutup tab.</p>
+    <p class="kecil">Untuk @akalkampungstudio. Satu film = teks + suara per adegan + render WebGL (biasanya 3–8 menit). Chrome/Edge + WebGL2. Jangan tutup tab.</p>
   </section>
   <section id="layar-bank" hidden>
     <h1>Pilih <span>cerita</span></h1>
@@ -205,6 +205,10 @@
     if (!P.pustaka) {
       await skripMuat(`${AKAR}/b/${DIR}/pustaka.js${q}`);
       P.pustaka = true;
+    }
+    if (!P.gl) {
+      await skripMuat(`${AKAR}/b/${DIR}/kampung-gl.js${q}`);
+      P.gl = true;
     }
     await import(`${AKAR}/b/${DIR}/app.js${q}`);
   }

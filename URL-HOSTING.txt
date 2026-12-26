@@ -1,0 +1,9 @@
+Hosting aktif (GitHub Pages — tidak perlu Cloudflare untuk sekarang):
+https://rashari342-eng.github.io/akal-kampung-studio/
+
+Cek cepat:
+https://rashari342-eng.github.io/akal-kampung-studio/k/live.js
+https://rashari342-eng.github.io/akal-kampung-studio/data/cerita-bank.json
+
+Studio langsung di browser (mode kunci API):
+https://rashari342-eng.github.io/akal-kampung-studio/
