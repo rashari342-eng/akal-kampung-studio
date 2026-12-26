@@ -1,19 +1,17 @@
-# GitHub — `haisyraabdullah-hub/akal-kampung-studio`
+# GitHub — `rashari342-eng/akal-kampung-studio`
 
-## Push dari PC (wajib sekali pakai kredensial kamu)
+## Push dari PC
 
-Lingkungan agent **tidak punya** login GitHub. Commit awal sudah disiapkan di sini; upload ke GitHub dari Windows:
-
-1. Pastikan folder ini ada di `E:\A1STUDIRILIS\akal-kampung-studio` (salin ulang jika perlu, **termasuk** folder tersembunyi `.git` kalau kamu salin dari folder output agent).
+1. Folder di `E:\A1STUDIRILIS\akal-kampung-studio` (ikut `.git` kalau disalin dari agent).
 2. **Dobel-klik** `PUSH-KE-GITHUB.bat`.
-3. Kalau diminta login browser, pakai akun **haisyraabdullah-hub**.
+3. Login browser pakai akun **rashari342-eng** (profil di screenshot).
 
-Setelah sukses, repo: **https://github.com/haisyraabdullah-hub/akal-kampung-studio**
+Repo: **https://github.com/rashari342-eng/akal-kampung-studio**
 
-## Cloudflare Pages dari GitHub
+## Cloudflare Pages
 
-Workers & Pages → Create → Connect to Git → pilih repo di atas → build kosong, output `/`.
+Workers & Pages → Connect to Git → repo di atas → build kosong, output `/`.
 
-## Perubahan berikutnya
+## Update berikutnya
 
-Edit di PC → dobel-klik `PUSH-KE-GITHUB.bat` lagi.
+Edit lalu jalankan `PUSH-KE-GITHUB.bat` lagi.
