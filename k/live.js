@@ -1,10 +1,10 @@
 // Akal Kampung Studio — pemuat
 (() => {
   const skrip = document.currentScript;
-  const HOS = skrip?.src ? new URL(skrip.src).origin : "";
+  const AKAR = skrip?.src ? new URL(skrip.src).href.replace(/\/k\/live\.js(\?.*)?$/i, "") : "";
   const DIR = "v1-26122601";
   const P = window.__akalPemuat || (window.__akalPemuat = {});
-  Object.assign(P, { dir: DIR, host: HOS, build: "akal-studio-1.2.0", status: "memuat", galat: "", coba: 0, ms: 0, pustaka: false });
+  Object.assign(P, { dir: DIR, host: AKAR, build: "akal-studio-1.2.1", status: "memuat", galat: "", coba: 0, ms: 0, pustaka: false });
   // Pola Grog Canvas: kunci kosong di HTML; Gemini mengisi window.__KEY lewat proxy sesi Google.
   if (P.kunci) {
     window.__KEY = P.kunci;
@@ -200,13 +200,13 @@
   document.body.appendChild(tirai);
 
   async function sekali() {
-    if (!HOS) throw new Error("buka lewat http(s), bukan file mentah tanpa server");
+    if (!AKAR) throw new Error("buka lewat http(s), bukan file mentah tanpa server");
     const q = P.coba ? `?coba=${P.coba}` : "";
     if (!P.pustaka) {
-      await skripMuat(`${HOS}/b/${DIR}/pustaka.js${q}`);
+      await skripMuat(`${AKAR}/b/${DIR}/pustaka.js${q}`);
       P.pustaka = true;
     }
-    await import(`${HOS}/b/${DIR}/app.js${q}`);
+    await import(`${AKAR}/b/${DIR}/app.js${q}`);
   }
 
   async function muat() {
