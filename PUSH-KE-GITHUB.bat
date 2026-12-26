@@ -3,7 +3,7 @@ chcp 65001 >nul
 cd /d "%~dp0"
 title Push Akal Kampung Studio ke GitHub
 
-set REPO=haisyraabdullah-hub/akal-kampung-studio
+set REPO=rashari342-eng/akal-kampung-studio
 
 where git >nul 2>&1
 if errorlevel 1 (
@@ -19,7 +19,7 @@ if not exist .git (
 git add -A
 git diff --cached --quiet
 if errorlevel 1 (
-  git -c user.name="haisyraabdullah-hub" -c user.email="r.ashari341@gmail.com" commit -m "Akal Kampung Studio — update dari PC"
+  git -c user.name="rashari342-eng" -c user.email="r.ashari341@gmail.com" commit -m "Akal Kampung Studio — update dari PC"
 ) else (
   echo Tidak ada perubahan baru untuk di-commit.
 )
