@@ -2,9 +2,11 @@
 
 ## Push dari PC
 
-1. Folder di `E:\A1STUDIRILIS\akal-kampung-studio` (ikut `.git` kalau disalin dari agent).
-2. **Dobel-klik** `PUSH-KE-GITHUB.bat`.
-3. Login browser pakai akun **rashari342-eng** (profil di screenshot).
+**Prasyarat:** Git for Windows terpasang (`git --version` di CMD harus jalan). Kalau belum, baca **PASANG-GIT.md**.
+
+1. Folder di `E:\A1STUDIRILIS\akal-kampung-studio` (ikut `.git` kalau disalin dari agent / zip `akal-kampung-studio-git.zip`).
+2. **Dobel-klik** `PUSH-KE-GITHUB.bat` (atau `PUSH-CUMA-GIT.bat` jika lebih sederhana).
+3. Login browser pakai akun **rashari342-eng** jika Git minta kredensial.
 
 Repo: **https://github.com/rashari342-eng/akal-kampung-studio**
 

@@ -1,63 +1,65 @@
 @echo off
-chcp 65001 >nul
 cd /d "%~dp0"
 title Push Akal Kampung Studio ke GitHub
 
 set REPO=rashari342-eng/akal-kampung-studio
 
 where git >nul 2>&1
-if errorlevel 1 (
-  echo Git belum terpasang. Pasang Git for Windows lalu jalankan lagi.
-  pause
-  exit /b 1
-)
+if errorlevel 1 goto NOGIT
 
-if not exist .git (
-  git init -b main
-)
+if not exist .git git init -b main
 
 git add -A
 git diff --cached --quiet
 if errorlevel 1 (
-  git -c user.name="rashari342-eng" -c user.email="r.ashari341@gmail.com" commit -m "Akal Kampung Studio — update dari PC"
+  git -c user.name=rashari342-eng -c user.email=r.ashari341@gmail.com commit -m "Akal Kampung Studio update dari PC"
 ) else (
   echo Tidak ada perubahan baru untuk di-commit.
 )
 
 where gh >nul 2>&1
-if not errorlevel 1 (
-  gh auth status >nul 2>&1
-  if not errorlevel 1 (
-    gh repo view %REPO% >nul 2>&1
-    if errorlevel 1 (
-      echo Membuat repo publik %REPO% ...
-      gh repo create %REPO% --public --source=. --remote=origin --push
-    ) else (
-      git remote get-url origin >nul 2>&1
-      if errorlevel 1 git remote add origin https://github.com/%REPO%.git
-      git push -u origin main
-    )
-    if not errorlevel 1 (
-      echo.
-      echo Selesai: https://github.com/%REPO%
-      pause
-      exit /b 0
-    )
-  )
-)
+if errorlevel 1 goto PUSHPLAIN
 
-echo.
-echo GitHub CLI ^(gh^) tidak login atau tidak ada. Push manual:
-echo   1. Buat repo kosong di browser: https://github.com/new
-echo      Nama: akal-kampung-studio  ^|  Public  ^|  tanpa README
-echo   2. Jalankan:
+gh auth status >nul 2>&1
+if errorlevel 1 goto PUSHPLAIN
+
 git remote get-url origin >nul 2>&1
-if errorlevel 1 (
-  echo      git remote add origin https://github.com/%REPO%.git
-)
-echo      git push -u origin main
+if errorlevel 1 git remote add origin https://github.com/%REPO%.git
+
+git push -u origin main
+if not errorlevel 1 goto OK
+
+:PUSHPLAIN
 echo.
+echo Push dengan Git saja ^(login browser kalau diminta^):
 git remote get-url origin >nul 2>&1
 if errorlevel 1 git remote add origin https://github.com/%REPO%.git
 git push -u origin main
+if errorlevel 1 goto FAIL
+goto OK
+
+:NOGIT
+echo.
+echo Git belum terpasang atau tidak ada di PATH.
+echo.
+echo 1. Unduh: https://git-scm.com/download/win
+echo 2. Pasang, centang: "Git from the command line and also from 3rd-party software"
+echo 3. Tutup CMD ini, buka baru, jalankan bat lagi.
+echo.
+echo Baca juga: PASANG-GIT.md
 pause
+exit /b 1
+
+:FAIL
+echo.
+echo Push gagal. Pastikan login GitHub akun rashari342-eng.
+echo Coba manual di CMD folder ini:
+echo   git push -u origin main
+pause
+exit /b 1
+
+:OK
+echo.
+echo Selesai: https://github.com/%REPO%
+pause
+exit /b 0
