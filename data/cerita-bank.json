@@ -1,0 +1,290 @@
+[
+  {
+    "judul": "Dikira Kandang Sapi",
+    "id": "kandang-sapi",
+    "tanya": "Kebun apa kandang sapi",
+    "caption": "Kenapa kebun cabai ditutup jerami? Tetangganya sampai nanya, itu kebun apa kandang sapi. Waktu kemarau datang, baru ketahuan siapa yang ketawa terakhir. Kebunmu sudah ditutup atau masih telanjang? #berkebun #cabai #petani #ceritakampung",
+    "tutup": "Tanah kebunmu telanjang atau sudah pakai tutup?",
+    "pemeran": {
+      "utama": {
+        "nama": "Mbak Rini",
+        "deskripsi": "wanita muda kurus caping kaos #e0a020 celana #2f4a6b",
+        "suara": "ceria"
+      },
+      "tetangga": {
+        "nama": "Pak Jarwo",
+        "deskripsi": "pria dewasa gemuk topi #b03a2e kumis kotak #3b6ea5 celana #3a3f47",
+        "suara": "nyaring"
+      },
+      "ketiga": {
+        "nama": "Bu Yati",
+        "deskripsi": "wanita tua biasa hijab #5b8a72 daster #8c4f7d",
+        "suara": "serak"
+      }
+    }
+  },
+  {
+    "judul": "Salon Cabai",
+    "id": "salon-cabai",
+    "tanya": "Cabai kok dicukur",
+    "caption": "Kenapa pucuk cabai harus dipotong? Dibilang buka salon, ternyata hasil panennya dua keranjang. Kamu tim tega atau tim kasihan? #cabai #berkebun #petanimuda #ceritakampung",
+    "tutup": "Berani motong pucuk cabaimu sendiri?",
+    "pemeran": {
+      "utama": {
+        "nama": "Pak Karto",
+        "deskripsi": "pria tua kurus caping jenggot lurik #7a4b2a sarung #2f5d50",
+        "suara": "kalem"
+      },
+      "tetangga": {
+        "nama": "Mas Bayu",
+        "deskripsi": "pria muda biasa topi #222831 kaos #d94f30 celana #3f5f8a",
+        "suara": "nyaring"
+      },
+      "ketiga": {
+        "nama": "Bu Lastri",
+        "deskripsi": "wanita dewasa gemuk sanggul daster #b5487a",
+        "suara": "ceria"
+      }
+    }
+  },
+  {
+    "judul": "Rumah Dikira Kuburan",
+    "id": "rumah-kuburan",
+    "tanya": "Rumah kok kayak kuburan",
+    "caption": "Biar rumah nggak panas, atapnya dicat putih. Tetangganya bilang mirip kuburan, eh pas kemarau malah minta numpang tidur. Atap rumahmu warna apa? #rumah #kemarau #hematlistrik #ceritakampung",
+    "tutup": "Atap rumahmu warnanya apa?",
+    "pemeran": {
+      "utama": {
+        "nama": "Mas Yanto",
+        "deskripsi": "pria dewasa biasa rambut jenggot kaos #90be6d celana #4a4e69",
+        "suara": "kalem"
+      },
+      "tetangga": {
+        "nama": "Pak Harun",
+        "deskripsi": "pria tua gemuk topi #7f5539 kumis kemeja #bc4749 celana #333d29",
+        "suara": "nyaring"
+      },
+      "ketiga": {
+        "nama": "Mbak Sari",
+        "deskripsi": "wanita muda biasa kuncir kaos #ffb703 celana #355070",
+        "suara": "ceria"
+      }
+    }
+  },
+  {
+    "judul": "Dua Anak Cukup",
+    "id": "dua-anak-cukup",
+    "tanya": "Anak pisang kok dibuangin",
+    "caption": "Kenapa anak pisang harus dikurangi? Bu Narti sampai dipanggil ibu tiri, setahun kemudian pisangnya yang paling gemuk. Rumpun pisangmu anaknya berapa? #pisang #berkebun #petani #ceritakampung",
+    "tutup": "Rumpun pisangmu anaknya berapa?",
+    "pemeran": {
+      "utama": {
+        "nama": "Bu Narti",
+        "deskripsi": "wanita tua biasa hijab #3c6e71 gamis #c98b2b",
+        "suara": "kalem"
+      },
+      "tetangga": {
+        "nama": "Pak Gito",
+        "deskripsi": "pria tua gemuk botak kumis kaos #e9e3d5 sarung #7b2d26",
+        "suara": "nyaring"
+      },
+      "ketiga": {
+        "nama": "Mbak Wulan",
+        "deskripsi": "wanita muda kurus kuncir kaos #7a5cc0 celana #38435a",
+        "suara": "ceria"
+      }
+    }
+  },
+  {
+    "judul": "Dikira Gali Harta Karun",
+    "id": "harta-karun",
+    "tanya": "Dikira gali harta karun",
+    "caption": "Cara bikin halaman nggak banjir waktu hujan deras. Dikira gali harta karun, padahal lubang ini yang bikin airnya hilang. Halamanmu disemen atau masih tanah? #biopori #banjir #musimhujan #ceritakampung",
+    "tutup": "Halaman rumahmu disemen atau masih tanah?",
+    "pemeran": {
+      "utama": {
+        "nama": "Mas Wahyu",
+        "deskripsi": "pria muda biasa caping kaos #2f8f83 celana #46506a",
+        "suara": "kalem"
+      },
+      "tetangga": {
+        "nama": "Pak Broto",
+        "deskripsi": "pria tua gemuk peci kumis kemeja #c9402f sarung #3c3a63",
+        "suara": "nyaring"
+      },
+      "ketiga": {
+        "nama": "Bu Sri",
+        "deskripsi": "wanita dewasa biasa hijab #7a4a8c gamis #e08a2e",
+        "suara": "ceria"
+      }
+    }
+  },
+  {
+    "judul": "Juragan Daun",
+    "id": "juragan-daun",
+    "tanya": "Sampah kok diminta",
+    "caption": "Daun kering jangan dibakar, ini jadinya kalau disimpan tiga bulan. Tetangganya beli sekarung, nggak tahu itu daunnya sendiri. Daun di rumahmu dibakar atau dikumpulin? #kompos #berkebun #sampah #ceritakampung",
+    "tutup": "Daun kering di rumahmu dibakar atau disimpan?",
+    "pemeran": {
+      "utama": {
+        "nama": "Mas Arif",
+        "deskripsi": "pria muda kurus belah kacamata kaos #2a9d8f celana #39424e",
+        "suara": "kalem"
+      },
+      "tetangga": {
+        "nama": "Pak Slamet",
+        "deskripsi": "pria tua biasa peci kumis kemeja #e9c46a sarung #264653",
+        "suara": "nyaring"
+      },
+      "ketiga": {
+        "nama": "Bu Ida",
+        "deskripsi": "wanita dewasa biasa hijab #e76f51 gamis #457b9d",
+        "suara": "galak"
+      }
+    }
+  },
+  {
+    "judul": "Kotoran Kok Ditungguin Matang",
+    "id": "rendang",
+    "tanya": "Kotoran kok nunggu matang",
+    "caption": "Kenapa tanaman mati habis dikasih pupuk kandang? Karena pupuknya belum matang. Dikira rendang, eh beneran ditungguin. Pupukmu yang segar atau yang matang? #pupuk #berkebun #sayuran #ceritakampung",
+    "tutup": "Pupukmu yang segar atau yang matang?",
+    "pemeran": {
+      "utama": {
+        "nama": "Mas Tono",
+        "deskripsi": "pria dewasa biasa kupluk #4b5d67 kumis kaos #6b8e4e celana #5a4632",
+        "suara": "kalem"
+      },
+      "tetangga": {
+        "nama": "Bu Endang",
+        "deskripsi": "wanita dewasa gemuk sanggul kacamata daster #d1495b",
+        "suara": "nyaring"
+      },
+      "ketiga": {
+        "nama": "Pak Min",
+        "deskripsi": "pria tua kurus peci kemeja #4f7cac sarung #6d5a3a",
+        "suara": "serak"
+      }
+    }
+  },
+  {
+    "judul": "Kebun Warung Pecel",
+    "id": "warung-pecel",
+    "tanya": "Kebun apa warung pecel",
+    "caption": "Kenapa jagung ditanam bareng kacang tanah? Diledek mau buka warung pecel, ternyata pupuknya jadi irit. Kamu tim pecel pedas atau sedang? #jagung #petani #pupuk #ceritakampung",
+    "tutup": "Kamu tim pecel pedas atau sedang?",
+    "pemeran": {
+      "utama": {
+        "nama": "Mas Eko",
+        "deskripsi": "pria muda gemuk jambul kaos #f4a261 celana #3d5a45",
+        "suara": "ceria"
+      },
+      "tetangga": {
+        "nama": "Pak Rahmat",
+        "deskripsi": "pria dewasa kurus belah kumis kemeja #1d3557 celana #6b705c",
+        "suara": "nyaring"
+      },
+      "ketiga": {
+        "nama": "Mbok Nah",
+        "deskripsi": "wanita tua kurus sanggul lurik #6d597a rok #3a3042",
+        "suara": "serak"
+      }
+    }
+  },
+  {
+    "judul": "Buku yang Ditakuti Sekampung",
+    "id": "buku-utang",
+    "tanya": "Buku yang ditakuti sekampung",
+    "caption": "Kenapa dia galak sekali kalau nagih utang? Sekampung manggilnya Bu Bank, sampai suatu malam bukunya dibuka. Di kampungmu ada orang kayak gini? #tetangga #ceritakampung #kisahharu #utang",
+    "tutup": "Di kampungmu ada orang kayak dia?",
+    "pemeran": {
+      "utama": {
+        "nama": "Bu Yati",
+        "deskripsi": "wanita tua biasa sanggul kacamata lurik #6d597a rok #3a3042",
+        "suara": "kalem"
+      },
+      "tetangga": {
+        "nama": "Pak Dul",
+        "deskripsi": "pria dewasa kurus topi #7f5539 kumis kaos #e07a5f celana #3d405b",
+        "suara": "nyaring"
+      },
+      "ketiga": {
+        "nama": "Mbak Ita",
+        "deskripsi": "wanita muda biasa hijab #81b29a gamis #d08c60",
+        "suara": "ceria"
+      }
+    }
+  },
+  {
+    "judul": "Sawah Kok Dikasih Ikan",
+    "id": "tiket-mancing",
+    "tanya": "Sawah apa kolam pancing",
+    "caption": "Sawah kok dikasih ikan? Namanya mina padi: rumputnya habis, padinya subur, ikannya ikut dipanen. Kalau di kampungmu ada yang begini juga? #sawah #petani #minapadi #ceritakampung",
+    "tutup": "Mau mancing di sawah ini?",
+    "pemeran": {
+      "utama": {
+        "nama": "Kang Ujang",
+        "deskripsi": "pria muda biasa caping kaos #118ab2 celana #5c4d3c",
+        "suara": "ceria"
+      },
+      "tetangga": {
+        "nama": "Pak Rosid",
+        "deskripsi": "pria tua gemuk peci jenggot kemeja #f1faee sarung #386641",
+        "suara": "nyaring"
+      },
+      "ketiga": {
+        "nama": "Teh Euis",
+        "deskripsi": "wanita dewasa biasa hijab #ef476f gamis #6d6875",
+        "suara": "ceria"
+      }
+    }
+  },
+  {
+    "judul": "Burung Kok Dikosin",
+    "id": "kos-burung",
+    "tanya": "Burung kok dikosin",
+    "caption": "Cara ngusir tikus sawah tanpa racun. Dia malah bikin kos-kosan buat burung hantu, bayarnya pakai tikus. Di kampungmu tikus diusir pakai apa? #sawah #petani #tikus #ceritakampung",
+    "tutup": "Kalau di kampungmu, tikus diusir pakai apa?",
+    "pemeran": {
+      "utama": {
+        "nama": "Bu Ratmi",
+        "deskripsi": "wanita dewasa kurus caping lurik #588157 rok #344e41",
+        "suara": "kalem"
+      },
+      "tetangga": {
+        "nama": "Pak Jono",
+        "deskripsi": "pria dewasa gemuk botak kaos #e63946 celana #1d3557",
+        "suara": "nyaring"
+      },
+      "ketiga": {
+        "nama": "Mas Fajar",
+        "deskripsi": "pria muda kurus rambut kaos #ffd166 celana #495057",
+        "suara": "ceria"
+      }
+    }
+  },
+  {
+    "judul": "Dikira Mau Nyalon Lurah",
+    "id": "nyalon-lurah",
+    "tanya": "Bibit terbaiknya dibagi ke saingan",
+    "caption": "Kenapa petani juara malah ngasih bibit terbaiknya ke tetangga? Dikira mau nyalon lurah, ternyata lagi nyelametin kebunnya sendiri. Kamu bakal bagi-bagi juga nggak? #jagung #petani #tetangga #ceritakampung",
+    "tutup": "Kalau kamu juara, bibitnya dibagi nggak?",
+    "pemeran": {
+      "utama": {
+        "nama": "Pak Anwar",
+        "deskripsi": "pria dewasa biasa caping kumis kotak #e76f51 celana #264653",
+        "suara": "kalem"
+      },
+      "tetangga": {
+        "nama": "Mas Toni",
+        "deskripsi": "pria muda gemuk rambut kaos #8ac926 celana #4a4e69",
+        "suara": "nyaring"
+      },
+      "ketiga": {
+        "nama": "Bu Lela",
+        "deskripsi": "wanita dewasa biasa hijab #577590 gamis #f9c74f",
+        "suara": "ceria"
+      }
+    }
+  }
+]
