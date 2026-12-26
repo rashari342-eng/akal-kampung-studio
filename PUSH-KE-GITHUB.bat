@@ -52,8 +52,9 @@ exit /b 1
 
 :FAIL
 echo.
-echo Push gagal. Pastikan login GitHub akun rashari342-eng.
-echo Coba manual di CMD folder ini:
+echo Push gagal. Kalau ada teks "denied to raufashari" = akun GitHub salah.
+echo Jalankan dulu: GANTI-AKUN-GITHUB.bat lalu bat ini lagi.
+echo Atau manual di CMD folder ini:
 echo   git push -u origin main
 pause
 exit /b 1
