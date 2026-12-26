@@ -2,9 +2,9 @@
 (() => {
   const skrip = document.currentScript;
   const AKAR = skrip?.src ? new URL(skrip.src).href.replace(/\/k\/live\.js(\?.*)?$/i, "") : "";
-  const DIR = "v1-26122601";
+  const DIR = "v2-27122601";
   const P = window.__akalPemuat || (window.__akalPemuat = {});
-  Object.assign(P, { dir: DIR, host: AKAR, build: "akal-studio-1.2.1", status: "memuat", galat: "", coba: 0, ms: 0, pustaka: false });
+  Object.assign(P, { dir: DIR, host: AKAR, build: "akal-studio-1.3.0-sinema", status: "memuat", galat: "", coba: 0, ms: 0, pustaka: false });
   // Pola Grog Canvas: kunci kosong di HTML; Gemini mengisi window.__KEY lewat proxy sesi Google.
   if (P.kunci) {
     window.__KEY = P.kunci;
@@ -87,7 +87,7 @@
   </div>
   <section id="layar-isi">
     <h1>Akal <span>Kampung</span> Studio</h1>
-    <p class="sub">Bikin reel cerita kampung: pilih dari bank cerita atau ketik topik sendiri — naskah, suara AI, gambar, dan video vertikal.</p>
+    <p class="sub">Bikin reel cerita kampung: naskah, suara AI, klip animasi bergerak (Omni), hasil MP4 vertikal ~9:16.</p>
     <h2>Sumber cerita</h2>
     <div class="pilihan" id="mode">
       <button type="button" class="pilih" data-v="bank">Bank cerita<small>12 template + ganti nama</small></button>
@@ -116,7 +116,7 @@
       <button type="button" class="pilih" data-v="pria">Narator pria<small>Charon</small></button>
       <button type="button" data-v="wanita">Narator wanita<small>Kore</small></button>
     </div>
-    <p class="kecil">Untuk kanal @akalkampungstudio. Satu video = beberapa panggilan API (teks + suara + gambar per adegan).</p>
+    <p class="kecil">Untuk kanal @akalkampungstudio. Satu film = banyak panggilan (teks + suara + klip Omni per adegan). Bisa 5–15 menit — jangan tutup tab.</p>
   </section>
   <section id="layar-bank" hidden>
     <h1>Pilih <span>cerita</span></h1>
@@ -154,8 +154,8 @@
     <h1>Video <span>jadi</span></h1>
     <p class="sub" id="judul-hasil"></p>
     <video id="video-hasil" controls playsinline></video>
-    <button type="button" class="aksi" id="unduh-video">UNDUH VIDEO (.webm)</button>
-    <button type="button" class="polos" id="unduh-paket">UNDUH WAV + GAMBAR + NASKAH</button>
+    <button type="button" class="aksi" id="unduh-video">UNDUH VIDEO (.mp4)</button>
+    <button type="button" class="polos" id="unduh-paket">UNDUH WAV + KLIP + NASKAH</button>
     <h2>Naskah</h2>
     <div class="kartu"><p id="naskah"></p></div>
     <h2>Adegan</h2>
