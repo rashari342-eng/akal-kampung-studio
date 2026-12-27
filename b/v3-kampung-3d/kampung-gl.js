@@ -162,7 +162,7 @@
   class Mesin {
     constructor(canvas) {
       this.canvas = canvas;
-      this.gl = canvas.getContext("webgl2", { antialias: true, preserveDrawingBuffer: true });
+      this.gl = canvas.getContext("webgl2", { antialias: true, preserveDrawingBuffer: true, depth: true });
       if (!this.gl) throw new Error("Browser ini butuh WebGL2 untuk mode Cerita Kampung 3D.");
       this.prog = program(this.gl, VS, FS);
       this.uMvp = this.gl.getUniformLocation(this.prog, "uMvp");
@@ -284,10 +284,13 @@
     async rekamAdegan(mesin, opts, durDetik) {
       const { canvas } = mesin;
       const draw = mesin.mesin.adegan.bind(mesin.mesin);
-      const mime = MediaRecorder.isTypeSupported("video/webm;codecs=vp9")
-        ? "video/webm;codecs=vp9"
-        : "video/webm";
-      const stream = canvas.captureStream(24);
+      const mime = MediaRecorder.isTypeSupported("video/webm;codecs=vp8")
+        ? "video/webm;codecs=vp8"
+        : MediaRecorder.isTypeSupported("video/webm;codecs=vp9")
+          ? "video/webm;codecs=vp9"
+          : "video/webm";
+      const stream = canvas.captureStream(0);
+      const vtrack = stream.getVideoTracks()[0];
       const rec = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 3_200_000 });
       const chunks = [];
       rec.ondataavailable = (e) => e.data.size && chunks.push(e.data);
@@ -295,15 +298,19 @@
         rec.onstop = () => res(new Blob(chunks, { type: mime }));
       });
       const dur = Math.max(2.5, durDetik);
-      draw({ ...opts, elapsed: 0, dur });
+      const frame = (elapsed) => {
+        draw({ ...opts, elapsed, dur });
+        if (vtrack?.requestFrame) vtrack.requestFrame();
+      };
+      frame(0);
       await new Promise((r) => requestAnimationFrame(r));
-      draw({ ...opts, elapsed: 1 / 24, dur });
+      frame(1 / 24);
       rec.start(80);
       const t0 = performance.now();
       await new Promise((resolve) => {
         const loop = () => {
           const elapsed = (performance.now() - t0) / 1000;
-          draw({ ...opts, elapsed, dur });
+          frame(elapsed);
           if (elapsed < dur) requestAnimationFrame(loop);
           else resolve();
         };

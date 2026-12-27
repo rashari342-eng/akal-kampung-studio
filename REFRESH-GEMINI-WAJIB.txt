@@ -11,8 +11,8 @@ Yang WAJIB (sekali):
 4. Di Gemini: edit Canvas (atau buat Canvas baru) → ganti SEMUA HTML → tempel kode baru → Share lagi
 5. Buka link Share yang BARU — bukan tab lama
 
-Cek: pojok kiri atas harus **Studio 2.0.3-kampung3d** (bukan 2.0.0).
+Cek: pojok kiri atas harus **Studio 2.0.4-kampung3d** (bukan 2.0.0).
 
 Tes di Chrome biasa (tanpa Gemini):
-   https://rashari342-eng.github.io/akal-kampung-studio/k/live.js?v=2.0.3
-   cari teks: 2.0.3-kampung3d
+   https://rashari342-eng.github.io/akal-kampung-studio/k/live.js?v=2.0.4
+   cari teks: 2.0.4-kampung3d

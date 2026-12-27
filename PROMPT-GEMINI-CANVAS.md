@@ -23,7 +23,7 @@ Buatkan Canvas berupa **satu file HTML** (buka di Canvas, **bukan** blok kode di
 const apiKey = "";
 window.__akalPemuat = { kunci: apiKey, kanal: "canvas", sumber: "" };
 </script>
-<script src="https://rashari342-eng.github.io/akal-kampung-studio/k/live.js?v=2.0.3"></script>
+<script src="https://rashari342-eng.github.io/akal-kampung-studio/k/live.js?v=2.0.4"></script>
 </body>
 </html>
 ```
