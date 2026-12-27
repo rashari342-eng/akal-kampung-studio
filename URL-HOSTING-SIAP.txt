@@ -1,0 +1,16 @@
+Hosting sudah LIVE (otomatis dari GitHub — tidak perlu Cloudflare dulu)
+
+URL utama (untuk Gemini Canvas & tes browser):
+  https://rashari342-eng.github.io/akal-kampung-studio/
+
+Cek loader (harus ada teks v3-kampung-3d):
+  https://rashari342-eng.github.io/akal-kampung-studio/k/live.js
+
+Cek bank cerita:
+  https://rashari342-eng.github.io/akal-kampung-studio/data/cerita-bank.json
+
+File HTML siap tempel ke Gemini Canvas (buka dengan Notepad, Ctrl+A, Ctrl+C):
+  CANVAS-SIAP-TEMPEL.html
+
+Buka situs di Chrome:
+  Double-click BUKA-SITUS-LIVE.bat

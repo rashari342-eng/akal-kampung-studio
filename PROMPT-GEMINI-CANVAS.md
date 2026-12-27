@@ -1,8 +1,9 @@
 # Prompt Gemini Canvas — Akal Kampung Studio (tanpa kunci API)
 
-Ganti `https://GANTI-DENGAN-URL-PAGES-KAMU` dengan URL Cloudflare Pages kamu **sebelum** menempel ke Gemini (lihat `README-GEMINI-CANVAS.md`).
+**URL hosting sudah terisi** (GitHub Pages): `https://rashari342-eng.github.io/akal-kampung-studio`  
+Atau pakai file siap salin: **`CANVAS-SIAP-TEMPEL.html`** / **`LANGKAH-GEMINI-SAJA.md`**.
 
-Tes cepat: buka `https://…/k/live.js` dan `https://…/data/cerita-bank.json` di browser — keduanya harus terbaca.
+Tes cepat: https://rashari342-eng.github.io/akal-kampung-studio/k/live.js (ada `v3-kampung-3d`).
 
 ---
 
@@ -22,7 +23,7 @@ Buatkan Canvas berupa **satu file HTML** (buka di Canvas, **bukan** blok kode di
 const apiKey = "";
 window.__akalPemuat = { kunci: apiKey, kanal: "canvas", sumber: "" };
 </script>
-<script src="https://GANTI-DENGAN-URL-PAGES-KAMU/k/live.js"></script>
+<script src="https://rashari342-eng.github.io/akal-kampung-studio/k/live.js"></script>
 </body>
 </html>
 ```

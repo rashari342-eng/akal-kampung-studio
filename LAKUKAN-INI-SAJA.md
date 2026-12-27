@@ -17,20 +17,19 @@ Double-click:
 
 ---
 
-## Langkah 2 — Cloudflare Pages
+## Langkah 2 — Hosting (sudah otomatis)
 
-1. Dashboard Cloudflare → **Workers & Pages** → Create → Connect to Git  
-2. Repo: **rashari342-eng/akal-kampung-studio**, cabang **main**  
-3. Build: **None** — folder publish: **/** (root)  
-4. Simpan URL `…pages.dev`
+Situs live (GitHub Pages, tanpa setup Cloudflare):
 
-Tes: buka `https://<url-kamu>/k/live.js` — harus ada teks **`v3-kampung-3d`**.
+**https://rashari342-eng.github.io/akal-kampung-studio/**
+
+Cloudflare Pages **opsional** nanti — tidak wajib untuk mulai.
 
 ---
 
 ## Langkah 3 — Gemini Canvas
 
-Ikuti **`PROMPT-GEMINI-CANVAS.md`**. Ganti URL hosting ke **Pages Cloudflare** (bukan github.io jika sudah pindah).
+Ikuti **`LANGKAH-GEMINI-SAJA.md`** (2 langkah: salin HTML → tempel ke Gemini).
 
 Bookmark Canvas: https://gemini.google.com/share/b108af480276cbfad88f2332d7f5bfaf
 
