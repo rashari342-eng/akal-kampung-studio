@@ -287,9 +287,9 @@ async function jalanProduksi({ prompt }) {
   langkah[3].em = "";
   setLangkah(langkah);
 
-  const videoBlob = await rakitVideo(paket);
+  const videoBlob = await rakitVideo(paket, mesin, canvas);
   window.__akalHasil = { ...data, adeganPaket: paket, videoBlob };
-  tampilkanHasil(window.__akalHasil);
+  await tampilkanHasil(window.__akalHasil);
   } finally {
     lepasCanvas();
   }
@@ -330,25 +330,48 @@ function gambarFrameDariKlip(ctx, p, W, H, elapsed, dur) {
   }
 }
 
-/** Rakit dari klip per-adegan (canvas 2D) — WebGL+captureStream sering gagal gambar di iframe Gemini; MP4 untuk pratinjau. */
-async function rakitVideo(paket) {
-  for (const p of paket) {
-    if (!p.klip?.size) throw new Error("Klip adegan kosong — ulangi dengan tab Gemini terbuka saat ‘Menyusun filmnya’.");
-    await tungguVideoSiap(videoUntukKlip(p.klip));
-  }
+function gambarFrameWebGL(ctx, glCanvas, mesin, p, W, H, elapsed, dur) {
+  mesin.adegan({
+    lokasi: p.lokasi,
+    diLayar: p.diLayar,
+    tokoh: state.tokoh,
+    elapsed,
+    dur,
+  });
+  ctx.drawImage(glCanvas, 0, 0, W, H);
+}
 
-  const W = 540;
-  const H = 960;
+async function ujiDimensiBlob(blob) {
+  const v = document.createElement("video");
+  v.muted = true;
+  v.playsInline = true;
+  const url = URL.createObjectURL(blob);
+  v.src = url;
+  await new Promise((res, rej) => {
+    v.onloadeddata = () => res();
+    v.onerror = () => rej(new Error("File video tidak bisa dibuka."));
+  });
+  const ok = v.videoWidth > 0 && v.videoHeight > 0;
+  URL.revokeObjectURL(url);
+  if (!ok) throw new Error("Video tanpa gambar — ulangi dengan tab Gemini terbuka (lihat pratinjau 3D).");
+}
+
+/** Salin frame WebGL langsung ke canvas 2D (lebih andal di Gemini daripada decode klip WebM). */
+async function rakitVideo(paket, mesin, glCanvas) {
+  const W = glCanvas.width;
+  const H = glCanvas.height;
   const rek = document.createElement("canvas");
   rek.width = W;
   rek.height = H;
   const ctx = rek.getContext("2d");
-  const lepasRek = pasangCanvasProses(rek);
+  rek.style.cssText =
+    "position:fixed;left:0;top:0;width:min(50vw,210px);height:auto;opacity:1;pointer-events:none;z-index:9990";
 
   const AC = window.AudioContext || window.webkitAudioContext;
   const ac = new AC();
   const dest = ac.createMediaStreamDestination();
-  const vidStream = rek.captureStream(24);
+  const vidStream = rek.captureStream(0);
+  const vtrack = vidStream.getVideoTracks()[0];
   const tracks = [...vidStream.getVideoTracks(), ...dest.stream.getAudioTracks()];
   const mixed = new MediaStream(tracks);
   const mime = pilihMimeRekam(true);
@@ -359,9 +382,16 @@ async function rakitVideo(paket) {
     rec.onstop = () => res(new Blob(chunks, { type: mime }));
   });
 
-  gambarFrameDariKlip(ctx, paket[0], W, H, 0, 3);
+  const kirimFrame = (p, elapsed, dur) => {
+    gambarFrameWebGL(ctx, glCanvas, mesin, p, W, H, elapsed, dur);
+    if (vtrack?.requestFrame) vtrack.requestFrame();
+  };
+
+  document.body.appendChild(rek);
+  void rek.offsetHeight;
+  kirimFrame(paket[0], 0, 3);
   await new Promise((r) => requestAnimationFrame(r));
-  gambarFrameDariKlip(ctx, paket[0], W, H, 1 / 24, 3);
+  kirimFrame(paket[0], 1 / 24, 3);
   rec.start(100);
   await U.tidur(80);
 
@@ -371,8 +401,6 @@ async function rakitVideo(paket) {
       const p = paket[i];
       const buf = U.audioBufferDariPcm(ac, p.pcm, p.rate);
       const dur = buf.duration;
-      const vklip = videoUntukKlip(p.klip);
-      vklip.currentTime = 0;
       await new Promise((resolve) => {
         const src = ac.createBufferSource();
         src.buffer = buf;
@@ -381,7 +409,7 @@ async function rakitVideo(paket) {
         const t0 = performance.now();
         const loop = () => {
           const elapsed = (performance.now() - t0) / 1000;
-          gambarFrameDariKlip(ctx, p, W, H, elapsed, dur);
+          kirimFrame(p, elapsed, dur);
           if (elapsed < dur + 0.08) requestAnimationFrame(loop);
         };
         src.start();
@@ -394,14 +422,16 @@ async function rakitVideo(paket) {
     await ac.close();
     const webm = await selesai;
     if (!webm.size) throw new Error("Video kosong — jangan minimalkan tab saat proses, coba lagi.");
+    let out = webm;
     try {
-      return await A.webmKeMp4(webm);
+      out = await A.webmKeMp4(webm);
     } catch (e) {
       console.warn("MP4 gagal, pakai WebM:", e);
-      return webm;
     }
+    await ujiDimensiBlob(out);
+    return out;
   } finally {
-    lepasRek();
+    rek.remove();
   }
 }
 
@@ -458,7 +488,7 @@ function galatProses(e) {
   setLangkah([]);
 }
 
-function tampilkanHasil(h) {
+async function tampilkanHasil(h) {
   layar("layar-hasil");
   U.tampil("batal-proses", false);
   U.$("judul-hasil").textContent = h.judul || "Cerita kampung";
@@ -477,8 +507,17 @@ function tampilkanHasil(h) {
   });
   const vid = U.$("video-hasil");
   if (vid && h.videoBlob) {
+    let blob = h.videoBlob;
+    if (!String(blob.type).includes("mp4")) {
+      try {
+        blob = await A.webmKeMp4(blob);
+        h.videoBlob = blob;
+      } catch {
+        /* tampilkan webm */
+      }
+    }
     if (vid._akalUrl) URL.revokeObjectURL(vid._akalUrl);
-    const url = URL.createObjectURL(h.videoBlob);
+    const url = URL.createObjectURL(blob);
     vid._akalUrl = url;
     vid.muted = false;
     vid.playsInline = true;
@@ -487,9 +526,15 @@ function tampilkanHasil(h) {
     vid.setAttribute("playsinline", "");
     vid.src = url;
     vid.load();
+    vid.onloadeddata = () => {
+      if (vid.videoWidth < 1) {
+        U.$("judul-hasil").textContent =
+          (h.judul || "Cerita kampung") + " — gambar tidak terbaca; coba UNDUH VIDEO";
+      }
+    };
     vid.onerror = () => {
       U.$("judul-hasil").textContent =
-        (h.judul || "Cerita kampung") + " — pratinjau gagal: coba UNDUH VIDEO (.webm)";
+        (h.judul || "Cerita kampung") + " — pratinjau gagal: coba UNDUH VIDEO (.mp4)";
     };
     vid.play().catch(() => {});
   }

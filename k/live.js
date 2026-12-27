@@ -4,7 +4,7 @@
   const AKAR = skrip?.src ? new URL(skrip.src).href.replace(/\/k\/live\.js(\?.*)?$/i, "") : "";
   const DIR = "v3-kampung-3d";
   const P = window.__akalPemuat || (window.__akalPemuat = {});
-  const BUILD = "akal-studio-2.0.4-kampung3d";
+  const BUILD = "akal-studio-2.0.5-kampung3d";
   if (P.build && P.build !== BUILD) {
     P.pustaka = false;
     P.gl = false;

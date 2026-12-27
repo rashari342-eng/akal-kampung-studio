@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <title>Uji rekaman Akal Kampung 3D</title>
+  <style>
+    body { font-family: system-ui; background: #111; color: #eee; padding: 16px; }
+    #log { white-space: pre-wrap; font-size: 13px; line-height: 1.4; }
+    #slot canvas { display: block; width: 200px; height: auto; margin: 8px 0; border-radius: 8px; }
+    .ok { color: #7dffb3; }
+    .fail { color: #ff8a8a; }
+  </style>
+</head>
+<body>
+  <h1>Uji pipeline rekaman (tanpa API)</h1>
+  <div id="slot"></div>
+  <pre id="log">Menjalankan…</pre>
+  <script src="../b/v3-kampung-3d/kampung-gl.js?v=2.0.5"></script>
+  <script>
+    const log = (t, ok) => {
+      const el = document.getElementById("log");
+      el.textContent += (ok === true ? "\n✓ " : ok === false ? "\n✗ " : "\n") + t;
+    };
+    (async () => {
+      const K = window.__akalKampung;
+      if (!K.dukungWebGL2()) throw new Error("WebGL2 tidak ada");
+      const tokoh = {
+        utama: K.buatTokoh("utama", "Budi", "kaos #e0a020 celana #2f4a6b topi #4a3520"),
+        tetangga: K.buatTokoh("tetangga", "Siti", "kaos #b03a2e celana #3a3f47 topi #2c3038"),
+      };
+      const { mesin, canvas } = K.buatMesin();
+      canvas.style.cssText = "width:200px;height:auto";
+      document.getElementById("slot").appendChild(canvas);
+      const opts = { lokasi: "kebun", diLayar: ["utama", "tetangga"], tokoh, elapsed: 0, dur: 3 };
+      mesin.adegan({ ...opts, elapsed: 0.5 });
+      await new Promise((r) => requestAnimationFrame(r));
+
+      const klip = await K.rekamAdegan({ canvas, mesin }, opts, 2.5);
+      log(`Klip webm: ${klip.size} byte, type=${klip.type}`, klip.size > 3000);
+
+      const v = document.createElement("video");
+      v.muted = true;
+      v.playsInline = true;
+      v.src = URL.createObjectURL(klip);
+      await new Promise((res, rej) => {
+        v.onloadeddata = () => res();
+        v.onerror = () => rej(new Error("video onerror"));
+      });
+      log(`Dimensi klip: ${v.videoWidth}x${v.videoHeight}`, v.videoWidth > 0);
+
+      const W = 540, H = 960;
+      const rek = document.createElement("canvas");
+      rek.width = W;
+      rek.height = H;
+      const ctx = rek.getContext("2d");
+      ctx.drawImage(v, 0, 0, W, H);
+      const px = ctx.getImageData(W / 2, H / 2, 1, 1).data;
+      const notFlat = px[0] + px[1] + px[2] > 30 && !(px[0] === px[1] && px[1] === px[2]);
+      log(`Piksel tengah RGB=${px[0]},${px[1]},${px[2]}`, notFlat);
+
+      const mime = MediaRecorder.isTypeSupported("video/webm;codecs=vp8,opus")
+        ? "video/webm;codecs=vp8,opus"
+        : "video/webm";
+      const stream = rek.captureStream(24);
+      const rec = new MediaRecorder(stream, { mimeType: mime });
+      const chunks = [];
+      rec.ondataavailable = (e) => e.data.size && chunks.push(e.data);
+      const done = new Promise((r) => { rec.onstop = () => r(new Blob(chunks, { type: mime })); });
+      for (let i = 0; i < 12; i++) {
+        ctx.drawImage(v, 0, 0, W, H);
+        await new Promise((r) => requestAnimationFrame(r));
+      }
+      rec.start();
+      await new Promise((r) => setTimeout(r, 400));
+      rec.stop();
+      const mix = await done;
+      log(`Rakit webm: ${mix.size} byte`, mix.size > 2000);
+
+      try {
+        const mb = await import("https://cdn.jsdelivr.net/npm/mediabunny@1.66.6/+esm");
+        const input = new mb.Input({ source: new mb.BlobSource(mix), formats: mb.ALL_FORMATS });
+        const output = new mb.Output({
+          format: new mb.Mp4OutputFormat({ fastStart: "in-memory" }),
+          target: new mb.BufferTarget(),
+        });
+        const conversion = await mb.Conversion.init({ input, output });
+        await conversion.execute();
+        const mp4 = new Blob([output.target.buffer], { type: "video/mp4" });
+        log(`MP4: ${mp4.size} byte`, mp4.size > 2000);
+        const v2 = document.createElement("video");
+        v2.src = URL.createObjectURL(mp4);
+        await new Promise((res, rej) => {
+          v2.onloadeddata = () => res();
+          v2.onerror = () => rej(new Error("mp4 onerror"));
+        });
+        log(`MP4 dimensi: ${v2.videoWidth}x${v2.videoHeight}`, v2.videoWidth > 0);
+        log("SELESAI — pipeline OK", true);
+      } catch (e) {
+        log(`MP4 gagal: ${e.message}`, false);
+        log("SELESAI — rekam OK, konversi perlu jaringan", v.videoWidth > 0);
+      }
+    })().catch((e) => {
+      log(String(e.message || e), false);
+      log("GAGAL", false);
+    });
+  </script>
+</body>
+</html>
