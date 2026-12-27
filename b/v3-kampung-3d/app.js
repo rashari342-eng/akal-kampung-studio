@@ -32,16 +32,25 @@ function layar(nama) {
   );
 }
 
-/** Chrome/Gemini Canvas: canvas off-DOM sering direkam hitam — tempel sebentar ke halaman. */
-function pasangCanvasRekam(canvas) {
-  if (canvas.isConnected) return () => {};
-  canvas.setAttribute("aria-hidden", "true");
-  canvas.style.cssText =
-    "position:fixed;left:0;top:0;width:4px;height:4px;opacity:0.02;pointer-events:none;z-index:2147483646";
-  document.body.appendChild(canvas);
+/** Canvas harus terlihat (bukan 4px) supaya WebGL + captureStream tidak hitam di Chrome/Gemini. */
+function pasangCanvasProses(canvas) {
+  const kotak = U.$("kotak-pratinjau-3d");
+  const slot = U.$("slot-canvas-3d");
+  if (kotak) kotak.hidden = false;
+  canvas.removeAttribute("aria-hidden");
+  if (slot) {
+    slot.replaceChildren(canvas);
+    canvas.style.cssText =
+      "display:block;width:min(50vw,210px);height:auto;margin:8px auto 4px;border-radius:14px;background:#0a0806;border:1px solid rgba(255,248,235,.12)";
+  } else if (!canvas.isConnected) {
+    canvas.style.cssText =
+      "position:fixed;left:-12000px;top:0;width:360px;height:640px;opacity:1;pointer-events:none";
+    document.body.appendChild(canvas);
+  }
   void canvas.offsetHeight;
   return () => {
     canvas.remove();
+    if (kotak) kotak.hidden = true;
   };
 }
 
@@ -126,9 +135,9 @@ Balas HANYA JSON:
 function siapkanTokoh() {
   const bank = state.cerita?.pemeran || {};
   const desk = {
-    utama: bank.utama?.deskripsi || "warga kaos #e0a020 celana #2f4a6b",
-    tetangga: bank.tetangga?.deskripsi || "tetangga #b03a2e #3a3f47",
-    ketiga: bank.ketiga?.deskripsi || "warga #5b8a72 #8c4f7d",
+    utama: bank.utama?.deskripsi || "warga kaos #e0a020 celana #2f4a6b topi #4a3520",
+    tetangga: bank.tetangga?.deskripsi || "tetangga kaos #b03a2e celana #3a3f47 topi #2c3038",
+    ketiga: bank.ketiga?.deskripsi || "warga kaos #5b8a72 celana #3d5660 topi #6d3f55",
   };
   state.tokoh = {
     utama: K.buatTokoh("utama", state.nama.utama || "Tokoh", desk.utama),
@@ -222,7 +231,7 @@ async function jalanProduksi({ prompt }) {
   const adegan = (Array.isArray(data.adegan) ? data.adegan : []).slice(0, maksAdegan);
   const paket = [];
   const { mesin, canvas } = K.buatMesin();
-  const lepasCanvas = pasangCanvasRekam(canvas);
+  const lepasCanvas = pasangCanvasProses(canvas);
   try {
   for (let i = 0; i < adegan.length; i++) {
     if (state.batal?.signal.aborted) throw new Error("Dibatalkan.");
@@ -233,16 +242,25 @@ async function jalanProduksi({ prompt }) {
     const wav = U.pcmKeWav(pcm, rate);
     const durAudio = pcm.length / rate;
     const lokasi = normalLokasi(a.lokasi);
-    const diLayar = Array.isArray(a.di_layar) ? a.di_layar : ["utama"];
+    const diLayar = K.normalisasiDiLayar(a.di_layar);
     paket.push({ ...a, pcm, rate, wav, durAudio, lokasi, diLayar });
   }
 
   langkah[1].cls = "ok";
   langkah[1].em = "";
   langkah[2].cls = "jalan";
-  langkah[2].em = "warna & pose";
+  langkah[2].em = "tokoh 3D";
   setLangkah(langkah);
-  await U.tidur(500);
+  for (let t = 0; t < 24; t++) {
+    mesin.adegan({
+      lokasi: "kebun",
+      diLayar: ["utama", "tetangga"],
+      tokoh: state.tokoh,
+      elapsed: t / 8,
+      dur: 3,
+    });
+    await U.tidur(40);
+  }
   langkah[2].cls = "ok";
   langkah[2].em = "";
   langkah[3].cls = "jalan";
@@ -288,6 +306,24 @@ async function rakitVideo(paket, mesin, canvas) {
   const selesai = new Promise((res) => {
     rec.onstop = () => res(new Blob(chunks, { type: mime }));
   });
+  const p0 = paket[0];
+  if (p0) {
+    mesin.adegan({
+      lokasi: p0.lokasi,
+      diLayar: p0.diLayar,
+      tokoh: state.tokoh,
+      elapsed: 0,
+      dur: 3,
+    });
+    await new Promise((r) => requestAnimationFrame(r));
+    mesin.adegan({
+      lokasi: p0.lokasi,
+      diLayar: p0.diLayar,
+      tokoh: state.tokoh,
+      elapsed: 1 / 24,
+      dur: 3,
+    });
+  }
   rec.start(100);
   await U.tidur(80);
 
@@ -392,6 +428,10 @@ function tampilkanHasil(h) {
         `<div class="adegan-satu"><b>Adegan ${a.no ?? i + 1}</b><video muted playsinline loop src="${a.klip ? URL.createObjectURL(a.klip) : ""}" style="width:100%;border-radius:10px;background:#000"></video><p>${U.escapeHtml(a.narasi || "")}</p></div>`
     )
     .join("");
+  wrap.querySelectorAll("video[src]").forEach((el) => {
+    el.load();
+    el.play().catch(() => {});
+  });
   const vid = U.$("video-hasil");
   if (vid && h.videoBlob) {
     if (vid._akalUrl) URL.revokeObjectURL(vid._akalUrl);

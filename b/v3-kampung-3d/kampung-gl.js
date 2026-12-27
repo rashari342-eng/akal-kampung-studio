@@ -21,8 +21,46 @@
       nama: nama || id,
       kaos: parseHex(hex[0], [0.85, 0.55, 0.2]),
       celana: parseHex(hex[1], [0.2, 0.35, 0.55]),
+      topi: parseHex(hex[2], [0.38, 0.3, 0.22]),
       kulit: [0.76, 0.58, 0.42],
     };
+  }
+
+  function gambarTokoh(mesin, v, p, x, bob, th) {
+    const { tmp } = mesin;
+    const swayL = Math.sin(x * 2 + bob * 8) * 0.08;
+    // kaki
+    skala(tmp.s, 0.42, 0.95, 0.28);
+    translasi(tmp.t, x, 0.48 + bob, 0);
+    kalikan(tmp.m, tmp.t, tmp.s);
+    kalikan(tmp.mvp, p, kalikan(new Float32Array(16), v, tmp.m));
+    mesin.gambarKubus(tmp.mvp, th.celana);
+    // badan
+    skala(tmp.s, 0.48, 0.55, 0.32);
+    translasi(tmp.t, x, 1.1 + bob, 0);
+    kalikan(tmp.m, tmp.t, tmp.s);
+    kalikan(tmp.mvp, p, kalikan(new Float32Array(16), v, tmp.m));
+    mesin.gambarKubus(tmp.mvp, th.kaos);
+    // lengan
+    for (const s of [-1, 1]) {
+      skala(tmp.s, 0.14, 0.42, 0.14);
+      translasi(tmp.t, x + s * 0.34, 1.05 + bob + swayL * s, 0);
+      kalikan(tmp.m, tmp.t, tmp.s);
+      kalikan(tmp.mvp, p, kalikan(new Float32Array(16), v, tmp.m));
+      mesin.gambarKubus(tmp.mvp, th.kulit);
+    }
+    // kepala
+    skala(tmp.s, 0.32, 0.32, 0.32);
+    translasi(tmp.t, x, 1.55 + bob, 0);
+    kalikan(tmp.m, tmp.t, tmp.s);
+    kalikan(tmp.mvp, p, kalikan(new Float32Array(16), v, tmp.m));
+    mesin.gambarKubus(tmp.mvp, th.kulit);
+    // topi/ikat kepala
+    skala(tmp.s, 0.36, 0.12, 0.36);
+    translasi(tmp.t, x, 1.72 + bob, 0);
+    kalikan(tmp.m, tmp.t, tmp.s);
+    kalikan(tmp.mvp, p, kalikan(new Float32Array(16), v, tmp.m));
+    mesin.gambarKubus(tmp.mvp, th.topi);
   }
 
   const VS = `#version 300 es
@@ -172,7 +210,6 @@
       const camY = 1.25 + Math.sin(t * Math.PI) * 0.15;
       const camZ = 6.2 - t * 0.8;
       lookAt(this.tmp.v, [camX, camY, camZ], [0, 0.6, 0], [0, 1, 0]);
-      kalikan(this.tmp.mv, this.tmp.v, this.tmp.m);
 
       // tanah
       skala(this.tmp.s, 8, 0.12, 6);
@@ -183,28 +220,11 @@
 
       const urut = Array.isArray(diLayar) && diLayar.length ? diLayar : ["utama"];
       urut.forEach((k, i) => {
-        const th = tokoh[k];
+        const th = tokoh && tokoh[k];
         if (!th) return;
         const x = (i - (urut.length - 1) / 2) * 1.15;
         const bob = Math.sin(elapsed * 3 + i) * 0.03;
-        // kaki/badan
-        skala(this.tmp.s, 0.42, 0.95, 0.28);
-        translasi(this.tmp.t, x, 0.48 + bob, 0);
-        kalikan(this.tmp.m, this.tmp.t, this.tmp.s);
-        kalikan(this.tmp.mvp, this.tmp.p, kalikan(new Float32Array(16), this.tmp.v, this.tmp.m));
-        this.gambarKubus(this.tmp.mvp, th.celana);
-        // badan/kaos
-        skala(this.tmp.s, 0.48, 0.55, 0.32);
-        translasi(this.tmp.t, x, 1.1 + bob, 0);
-        kalikan(this.tmp.m, this.tmp.t, this.tmp.s);
-        kalikan(this.tmp.mvp, this.tmp.p, kalikan(new Float32Array(16), this.tmp.v, this.tmp.m));
-        this.gambarKubus(this.tmp.mvp, th.kaos);
-        // kepala
-        skala(this.tmp.s, 0.32, 0.32, 0.32);
-        translasi(this.tmp.t, x, 1.55 + bob, 0);
-        kalikan(this.tmp.m, this.tmp.t, this.tmp.s);
-        kalikan(this.tmp.mvp, this.tmp.p, kalikan(new Float32Array(16), this.tmp.v, this.tmp.m));
-        this.gambarKubus(this.tmp.mvp, th.kulit);
+        gambarTokoh(this, this.tmp.v, this.tmp.p, x, bob, th);
       });
 
       // pohon / rumah sederhana
@@ -221,8 +241,31 @@
     }
   }
 
+  const KUNCI_LAYAR = { utama: "utama", tokoh: "utama", hero: "utama", tetangga: "tetangga", tetanggi: "tetangga", ketiga: "ketiga", warga: "ketiga" };
+
+  function normalisasiDiLayar(arr) {
+    const out = [];
+    const raw = Array.isArray(arr) ? arr : ["utama"];
+    for (const item of raw) {
+      const t = String(item || "")
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/\p{M}/gu, "")
+        .trim();
+      let k = KUNCI_LAYAR[t.replace(/\s+/g, "")];
+      if (!k) {
+        if (/utama|tokoh|hero|pem/.test(t)) k = "utama";
+        else if (/tetangga|sebelah/.test(t)) k = "tetangga";
+        else if (/ketiga|warga|tiga/.test(t)) k = "ketiga";
+      }
+      if (k && !out.includes(k)) out.push(k);
+    }
+    return out.length ? out : ["utama"];
+  }
+
   window.__akalKampung = {
     buatTokoh,
+    normalisasiDiLayar,
     parseHex,
     dukungWebGL2() {
       try {
@@ -251,8 +294,11 @@
       const selesai = new Promise((res) => {
         rec.onstop = () => res(new Blob(chunks, { type: mime }));
       });
-      rec.start(80);
       const dur = Math.max(2.5, durDetik);
+      draw({ ...opts, elapsed: 0, dur });
+      await new Promise((r) => requestAnimationFrame(r));
+      draw({ ...opts, elapsed: 1 / 24, dur });
+      rec.start(80);
       const t0 = performance.now();
       await new Promise((resolve) => {
         const loop = () => {

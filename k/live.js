@@ -4,7 +4,7 @@
   const AKAR = skrip?.src ? new URL(skrip.src).href.replace(/\/k\/live\.js(\?.*)?$/i, "") : "";
   const DIR = "v3-kampung-3d";
   const P = window.__akalPemuat || (window.__akalPemuat = {});
-  const BUILD = "akal-studio-2.0.2-kampung3d";
+  const BUILD = "akal-studio-2.0.3-kampung3d";
   if (P.build && P.build !== BUILD) {
     P.pustaka = false;
     P.gl = false;
@@ -148,6 +148,10 @@
     <h1>Sedang <span>dibuat</span></h1>
     <p class="sub" id="judul-tunggu">Reel kamu sedang diproses.</p>
     <div class="kartu"><ol class="langkah" id="langkah"></ol></div>
+    <div id="kotak-pratinjau-3d" class="kartu" hidden style="margin-top:12px">
+      <p class="sub" style="margin:0 0 8px;font-size:13px">Pratinjau 3D — warga kubus warna-warni (bukan klip foto AI). Jangan minimalkan tab saat langkah &quot;Menyusun filmnya&quot;.</p>
+      <div id="slot-canvas-3d"></div>
+    </div>
     <button type="button" class="polos" id="batal-proses">Batalkan</button>
     <div id="galat-tunggu" hidden>
       <p class="galat" id="pesan-galat"></p>
