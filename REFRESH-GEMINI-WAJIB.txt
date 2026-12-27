@@ -1,0 +1,18 @@
+Masih tulis Studio 2.0.0 di Gemini?
+====================================
+
+Bukan bug upload — Canvas Gemini menyimpan HTML lama + cache live.js.
+
+Yang WAJIB (sekali):
+
+1. SELESAIKAN-GITHUB.bat  (upload file terbaru)
+2. Tunggu 2 menit
+3. BUKA-CANVAS-UNTUK-SALIN.bat → Ctrl+A → Ctrl+C
+4. Di Gemini: edit Canvas (atau buat Canvas baru) → ganti SEMUA HTML → tempel kode baru → Share lagi
+5. Buka link Share yang BARU — bukan tab lama
+
+Cek: pojok kiri atas harus **Studio 2.0.2-kampung3d** (bukan 2.0.0).
+
+Tes di Chrome biasa (tanpa Gemini):
+   https://rashari342-eng.github.io/akal-kampung-studio/k/live.js?v=2.0.2
+   cari teks: 2.0.2-kampung3d

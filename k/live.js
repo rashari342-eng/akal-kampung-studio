@@ -4,7 +4,12 @@
   const AKAR = skrip?.src ? new URL(skrip.src).href.replace(/\/k\/live\.js(\?.*)?$/i, "") : "";
   const DIR = "v3-kampung-3d";
   const P = window.__akalPemuat || (window.__akalPemuat = {});
-  Object.assign(P, { dir: DIR, host: AKAR, build: "akal-studio-2.0.1-kampung3d", status: "memuat", galat: "", coba: 0, ms: 0, pustaka: false, gl: false });
+  const BUILD = "akal-studio-2.0.2-kampung3d";
+  if (P.build && P.build !== BUILD) {
+    P.pustaka = false;
+    P.gl = false;
+  }
+  Object.assign(P, { dir: DIR, host: AKAR, build: BUILD, status: "memuat", galat: "", coba: 0, ms: 0, pustaka: false, gl: false });
   // Pola Grog Canvas: kunci kosong di HTML; Gemini mengisi window.__KEY lewat proxy sesi Google.
   if (P.kunci) {
     window.__KEY = P.kunci;
@@ -199,9 +204,14 @@
   tirai.append(kata, tombol);
   document.body.appendChild(tirai);
 
+  function queryMuat() {
+    const v = encodeURIComponent(String(P.build || "1").replace(/^akal-studio-/, ""));
+    return P.coba ? `?coba=${P.coba}&v=${v}` : `?v=${v}`;
+  }
+
   async function sekali() {
     if (!AKAR) throw new Error("buka lewat http(s), bukan file mentah tanpa server");
-    const q = P.coba ? `?coba=${P.coba}` : "";
+    const q = queryMuat();
     if (!P.pustaka) {
       await skripMuat(`${AKAR}/b/${DIR}/pustaka.js${q}`);
       P.pustaka = true;
