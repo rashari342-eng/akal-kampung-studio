@@ -109,7 +109,8 @@ if errorlevel 1 (
 echo.
 echo BERHASIL. Repo GitHub mutakhir.
 echo   https://github.com/%REPO%
-echo Berikutnya: Cloudflare Pages - LAKUKAN-INI-SAJA.md
+echo Berikutnya: double-click BUKA-CANVAS-UNTUK-SALIN.bat (lihat LANGKAH-GEMINI-SAJA.md)
+echo Situs live: https://rashari342-eng.github.io/akal-kampung-studio/
 echo.
 pause
 exit /b 0

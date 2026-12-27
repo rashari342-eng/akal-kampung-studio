@@ -32,6 +32,19 @@ function layar(nama) {
   );
 }
 
+/** Chrome/Gemini Canvas: canvas off-DOM sering direkam hitam — tempel sebentar ke halaman. */
+function pasangCanvasRekam(canvas) {
+  if (canvas.isConnected) return () => {};
+  canvas.setAttribute("aria-hidden", "true");
+  canvas.style.cssText =
+    "position:fixed;left:0;top:0;width:4px;height:4px;opacity:0.02;pointer-events:none;z-index:2147483646";
+  document.body.appendChild(canvas);
+  void canvas.offsetHeight;
+  return () => {
+    canvas.remove();
+  };
+}
+
 function setLangkah(items) {
   const ol = U.$("langkah");
   if (!ol) return;
@@ -209,7 +222,8 @@ async function jalanProduksi({ prompt }) {
   const adegan = (Array.isArray(data.adegan) ? data.adegan : []).slice(0, maksAdegan);
   const paket = [];
   const { mesin, canvas } = K.buatMesin();
-
+  const lepasCanvas = pasangCanvasRekam(canvas);
+  try {
   for (let i = 0; i < adegan.length; i++) {
     if (state.batal?.signal.aborted) throw new Error("Dibatalkan.");
     const a = adegan[i];
@@ -253,6 +267,9 @@ async function jalanProduksi({ prompt }) {
   const videoBlob = await rakitVideo(paket, mesin, canvas);
   window.__akalHasil = { ...data, adeganPaket: paket, videoBlob };
   tampilkanHasil(window.__akalHasil);
+  } finally {
+    lepasCanvas();
+  }
 }
 
 async function rakitVideo(paket, mesin, canvas) {
@@ -305,12 +322,8 @@ async function rakitVideo(paket, mesin, canvas) {
   rec.stop();
   await ac.close();
   const webm = await selesai;
-  try {
-    return await A.webmKeMp4(webm);
-  } catch (e) {
-    console.warn("MP4 konversi gagal, pakai webm:", e);
-    return webm;
-  }
+  if (!webm.size) throw new Error("Video kosong — jangan minimalkan tab saat proses, coba lagi.");
+  return webm;
 }
 
 const klipVideoCache = new WeakMap();
@@ -381,7 +394,20 @@ function tampilkanHasil(h) {
     .join("");
   const vid = U.$("video-hasil");
   if (vid && h.videoBlob) {
-    vid.src = URL.createObjectURL(h.videoBlob);
+    if (vid._akalUrl) URL.revokeObjectURL(vid._akalUrl);
+    const url = URL.createObjectURL(h.videoBlob);
+    vid._akalUrl = url;
+    vid.muted = false;
+    vid.playsInline = true;
+    vid.controls = true;
+    vid.preload = "auto";
+    vid.src = url;
+    vid.load();
+    vid.onerror = () => {
+      U.$("judul-hasil").textContent =
+        (h.judul || "Cerita kampung") + " — pratinjau gagal: coba UNDUH VIDEO (.webm)";
+    };
+    vid.play().catch(() => {});
   }
 }
 
@@ -471,12 +497,21 @@ function init() {
     const h = window.__akalHasil;
     if (h?.caption) await U.salin(h.caption);
   });
-  U.$("unduh-video")?.addEventListener("click", () => {
+  U.$("unduh-video")?.addEventListener("click", async () => {
     const h = window.__akalHasil;
-    if (h?.videoBlob) {
-      const ext = h.videoBlob.type.includes("mp4") ? "mp4" : "webm";
-      U.unduhBlob(h.videoBlob, `${(h.judul || "akal-kampung").replace(/\s+/g, "-")}.${ext}`);
+    if (!h?.videoBlob) return;
+    const nama = `${(h.judul || "akal-kampung").replace(/\s+/g, "-")}`;
+    let blob = h.videoBlob;
+    let ext = blob.type.includes("mp4") ? "mp4" : "webm";
+    if (ext === "webm") {
+      try {
+        blob = await A.webmKeMp4(blob);
+        ext = "mp4";
+      } catch {
+        /* unduh webm */
+      }
     }
+    U.unduhBlob(blob, `${nama}.${ext}`);
   });
   U.$("unduh-paket")?.addEventListener("click", async () => {
     const h = window.__akalHasil;

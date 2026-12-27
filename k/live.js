@@ -4,7 +4,7 @@
   const AKAR = skrip?.src ? new URL(skrip.src).href.replace(/\/k\/live\.js(\?.*)?$/i, "") : "";
   const DIR = "v3-kampung-3d";
   const P = window.__akalPemuat || (window.__akalPemuat = {});
-  Object.assign(P, { dir: DIR, host: AKAR, build: "akal-studio-2.0.0-kampung3d", status: "memuat", galat: "", coba: 0, ms: 0, pustaka: false, gl: false });
+  Object.assign(P, { dir: DIR, host: AKAR, build: "akal-studio-2.0.1-kampung3d", status: "memuat", galat: "", coba: 0, ms: 0, pustaka: false, gl: false });
   // Pola Grog Canvas: kunci kosong di HTML; Gemini mengisi window.__KEY lewat proxy sesi Google.
   if (P.kunci) {
     window.__KEY = P.kunci;

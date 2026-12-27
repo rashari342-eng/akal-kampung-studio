@@ -1,0 +1,10 @@
+Perbaikan video hitam (versi 2.0.1-kampung3d)
+
+1. Jalankan SELESAIKAN-GITHUB.bat (upload perbaikan ke GitHub).
+2. Tunggu 1-2 menit. Di Gemini: refresh keras (Ctrl+F5) atau buka link Share baru.
+3. Saat "Menyusun filmnya": jangan minimalkan tab / jangan ganti aplikasi.
+4. Di layar hasil: pratinjau pakai WebM. Tombol UNDUH VIDEO bisa jadi .mp4.
+
+Kalau masih hitam: coba buka langsung (bukan Canvas):
+   https://rashari342-eng.github.io/akal-kampung-studio/
+dengan kunci API di pengaturan — untuk uji rekaman di Chrome biasa.
