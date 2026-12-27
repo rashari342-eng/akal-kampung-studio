@@ -1,0 +1,27 @@
+AKAL KAMPUNG STUDIO — folder repo Git yang BENAR
+================================================
+
+Path PC (jalankan .bat HANYA dari sini):
+  E:\A1STUDIRILIS\akal-kampung-studio
+
+Bukan folder:
+  E:\A1STUDIRILIS\AKAL KAMPUNG   (tanpa -studio, biasanya bukan .git)
+
+Ciri folder benar: ada folder tersembunyi .git dan file index.html
+
+Urutan upload (setelah error non-fast-forward / detached HEAD):
+  1. PERBAIKI-PUSH.bat          (sekali, sampai BERHASIL)
+  2. SELESAIKAN-GITHUB.bat      (judul jendela: aman v5)
+
+Kalau file proyek hilang / mundur ke versi lama:
+  1. PULIHKAN-FILE-PC.bat
+  2. PERBAIKI-PUSH.bat atau SELESAIKAN-GITHUB.bat
+
+Git kunci / rebase macet:
+  HAPUS-KUNCI-GIT.bat lalu ulangi langkah di atas
+
+Repo GitHub:
+  https://github.com/rashari342-eng/akal-kampung-studio
+
+Log terakhir (kalau gagal):
+  github-upload-terakhir.log (di folder ini)
